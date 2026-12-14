@@ -2,6 +2,12 @@
   "$comment": "Single source of truth for bootstrapping the local workspace. See docs/REPOSITORIES.md.",
   "repositories": [
     {
+      "directory": "bwinkeler-family",
+      "url": "git@github.com:brunowinkeler/bwinkeler-family.git",
+      "visibility": "private",
+      "role": "Family genealogy on family.bwinkeler.com; public deceased profiles, Google Access admin; documents remain in private GitHub"
+    },
+    {
       "directory": "bwinkeler-infra",
       "url": "git@github.com:brunowinkeler/bwinkeler-infra.git",
       "visibility": "private",

@@ -33,10 +33,13 @@ App images: `ghcr.io/brunowinkeler/lists-web`, `ghcr.io/brunowinkeler/lists-api`
 `ghcr.io/brunowinkeler/finances-web`, `ghcr.io/brunowinkeler/finances-api` (finances
 images are private; root Docker on the host pulls them with a `read:packages` token).
 
-Finances is the only application behind **Cloudflare Access**: a self-hosted
+Finances is behind **Cloudflare Access**: a self-hosted
 Access application on `finances.bwinkeler.com` with Google login and an Allow
 policy for the two household addresses. Its API rejects requests without a valid
 Access token, so the Caddy route alone does not expose it.
+Family additionally protects only `/admin` and descendants with Google Access,
+restricted to Bruno's address; its Worker independently validates JWTs and email.
+The public family site remains accessible without login.
 
 ## Cloudflare Pages applications
 
@@ -51,6 +54,14 @@ Access token, so the Caddy route alone does not expose it.
 | Service ID | Domain | Worker | Repository | Persistent state | Backup | VPS dependency | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `aquarium` | `aquarium.bwinkeler.com` | `bwinkeler-aquarium` | `brunowinkeler/bwinkeler-aquarium` | Durable Objects (SQLite) and the private R2 bucket `bwinkeler-aquarium-files` | none | none | onboarding |
+| `family` | `family.bwinkeler.com` | `bwinkeler-family` | `brunowinkeler/bwinkeler-family` (private) | none; documents in private GitHub, not Workers/R2 | private Git; independent owner backup recommended | none | active |
+
+Family first deployed on 2026-12-14 (Worker version
+`16d31fa0-0814-47a0-a721-c0800b68cae4`). Anonymous checks confirmed public `/`
+and public assets, Access redirects for `/admin` and its data, and 404 for internal
+private asset paths and archive files. The owner confirmed the real Google admin
+login, full living-person data and a private GitHub document link. Twelve local
+privacy/authentication tests and the repository CI passed. No VPS services changed.
 
 Aquarium data is short-lived by design: an aquarium and its images are deleted
 when its TV ends it or 4 hours after the TV disconnects, so nothing is backed up
@@ -72,6 +83,7 @@ live; the webOS TV package waits for the TV spike, so the status stays
 | `lists.bwinkeler.com` | VPS `A`/`AAAA` | proxied | TLS `Full (strict)` |
 | `finances.bwinkeler.com` | VPS `A`/`AAAA` | proxied | TLS `Full (strict)`; Cloudflare Access application in front |
 | `aquarium.bwinkeler.com` | Worker Custom Domain (`bwinkeler-aquarium`) | — | active since 2026-11-08; no VPS or Caddy route |
+| `family.bwinkeler.com` | Worker Custom Domain (`bwinkeler-family`) | — | `/` public deceased projection; `/admin` Google Access for Bruno only; no VPS/R2 |
 
 ## Backups
 

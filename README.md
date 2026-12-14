@@ -79,5 +79,6 @@ that is not a Git repository. To recreate it, run
 | --- | --- | --- | --- |
 | [lists](../bwinkeler-lists) | `lists.bwinkeler.com` | `lists_db` | onboarding |
 | [finances](../bwinkeler-finances) | `finances.bwinkeler.com` | `finances_db` | active |
+| [family](../bwinkeler-family) | `family.bwinkeler.com` | none (Workers; private documents in GitHub) | active |
 
 See [`docs/inventory.md`](./docs/inventory.md).

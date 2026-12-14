@@ -19,6 +19,7 @@ bwinkeler/                     # aggregator folder — NOT a Git repository
 ├── bwinkeler-keyplay/
 ├── bwinkeler-practice/
 ├── bwinkeler-aquarium/
+├── bwinkeler-family/              # private; genealogy and sensitive documents
 └── bwinkeler-finances/            # private
 ```
 
